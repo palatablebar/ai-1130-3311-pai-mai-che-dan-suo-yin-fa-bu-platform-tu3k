@@ -1,0 +1,70 @@
+{
+  "catalog_events": [
+    {
+      "lot": "B-17",
+      "edition": 1,
+      "received": 1,
+      "valid": 1,
+      "state": "live",
+      "name": "银器 茶壶",
+      "scope": "public"
+    },
+    {
+      "lot": "B-17",
+      "edition": 2,
+      "received": 5,
+      "valid": 4,
+      "state": "withdrawn",
+      "name": "",
+      "scope": "public"
+    },
+    {
+      "lot": "B-20",
+      "edition": 1,
+      "received": 1,
+      "valid": 1,
+      "state": "live",
+      "name": "青瓷 细瓶",
+      "scope": "public"
+    },
+    {
+      "lot": "B-21",
+      "edition": 1,
+      "received": 7,
+      "valid": 7,
+      "state": "live",
+      "name": "木雕 立像",
+      "scope": "public"
+    },
+    {
+      "lot": "B-22",
+      "edition": 1,
+      "received": 8,
+      "valid": 8,
+      "state": "live",
+      "name": "银器 账目",
+      "scope": "house"
+    }
+  ],
+  "frozen_at": 9,
+  "disclosure": [
+    "public"
+  ],
+  "synonyms": {
+    "细瓶": [
+      "长颈瓶"
+    ],
+    "立像": [
+      "造像"
+    ]
+  },
+  "live_ids": [
+    "B-17",
+    "B-20"
+  ],
+  "protected_lots": [
+    "B-20"
+  ],
+  "rollback_generation": "lots-g94",
+  "max_loss": 0.5
+}

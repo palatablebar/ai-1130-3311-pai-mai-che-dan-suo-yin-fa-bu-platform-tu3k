@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拍品索引值班台</title><link rel="stylesheet" href="/static/theme.css"><script src="/static/desk.js" defer></script></head>
+<body>
+  <nav aria-label="值班目录"><strong>拍卖业务 / 索引</strong><a href="#overview">代际总览</a><a href="#events">撤拍事件</a><a href="/docs">接口文档</a></nav>
+  <main id="overview">
+    <header><div><p>目录发布</p><h1>代际切换值班台</h1></div><form><label for="scenario">公告快照</label><select id="scenario" name="scenario"><option value="regular">晚间公告</option><option value="exception">受保护拍品复核</option></select><button type="submit">核验代际</button></form></header>
+    <dl class="kpis" id="metrics" aria-label="目录差异"></dl>
+    <div class="console-grid">
+      <section class="panel generation"><h2>候选代际</h2><p id="state" role="status">正在读取公告</p><pre id="fingerprint"></pre><h3>停发条件</h3><ul id="blocks"></ul></section>
+      <section class="panel" id="events"><h2>事件尾日志</h2><ol id="tail"></ol></section>
+    </div>
+    <footer id="receipt">发布回执</footer>
+  </main>
+</body></html>
