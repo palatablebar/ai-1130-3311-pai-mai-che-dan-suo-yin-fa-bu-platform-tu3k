@@ -34,3 +34,11 @@ h3 { font-size:.82rem; color:var(--soft); }
 #tail li { border-bottom:1px dotted var(--line); line-height:var(--row); }
 footer { margin-top:2rem; color:var(--soft); font-size:.78rem; overflow-wrap:anywhere; }
 @media (max-width:680px) { body { display:block; } nav { flex-direction:row; flex-wrap:wrap; padding:1rem; } nav strong { padding:0; width:100%; } .console-grid { grid-template-columns:1fr; } }
+input { min-height:2.4rem; font:inherit; padding:.4rem .7rem; border-radius:var(--radius); border:1px solid var(--line); background:var(--raised); color:var(--text); }
+button:disabled { opacity:.45; cursor:not-allowed; }
+#online { margin-top:var(--gap); min-height:0; }
+#online .kpis { margin-bottom:1rem; }
+.ops { display:flex; flex-wrap:wrap; gap:.9rem; align-items:center; }
+.ops form { gap:.45rem; }
+.ops label { color:var(--soft); font-size:.82rem; }
+#lookup-result { min-height:1.4rem; color:var(--accent); }

@@ -10,6 +10,17 @@
       <section class="panel generation"><h2>候选代际</h2><p id="state" role="status">正在读取公告</p><pre id="fingerprint"></pre><h3>停发条件</h3><ul id="blocks"></ul></section>
       <section class="panel" id="events"><h2>事件尾日志</h2><ol id="tail"></ol></section>
     </div>
+    <section class="panel" id="online"><h2>在线执行</h2>
+      <dl class="kpis" id="online-state" aria-label="在线状态"></dl>
+      <div class="ops">
+        <button id="execute" type="button" disabled>执行切换单</button>
+        <button id="rollback" type="button" disabled>回退旧代际</button>
+        <form id="withdraw-form"><label for="withdraw-lot">撤拍生效</label><input id="withdraw-lot" name="lot" placeholder="拍品编号" required><button type="submit">屏蔽</button></form>
+        <form id="correct-form"><label for="correct-lot">公告更正</label><input id="correct-lot" name="lot" placeholder="拍品编号" required><input id="correct-name" name="name" placeholder="更正后名称" required><button type="submit">复核</button></form>
+        <form id="lookup-form"><label for="lookup-term">在线检索</label><input id="lookup-term" name="term" placeholder="检索词" required><button type="submit">查询</button></form>
+      </div>
+      <p id="lookup-result" role="status"></p>
+    </section>
     <footer id="receipt">发布回执</footer>
   </main>
 </body></html>

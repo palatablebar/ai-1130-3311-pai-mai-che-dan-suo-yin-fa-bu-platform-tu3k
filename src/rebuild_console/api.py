@@ -9,15 +9,24 @@ from pydantic import JsonValue
 from . import __version__
 from .documents import DocumentError, read_scenario
 from .receipt import verify
+from .switchboard import SwitchOrderError, create_board
 from .workflow import STAGES, WorkflowError, probe, run
 
 
 app = FastAPI(title="拍卖撤单索引发布台", version=__version__)
 
+SWITCH_ERROR_STATUS = {"RECEIPT_MALFORMED": 422, "BULLETIN_MALFORMED": 422, "STATE_INVALID": 500}
+
 
 @app.exception_handler(WorkflowError)
 async def workflow_error(request, error):
     status = 404 if error.code == "UNKNOWN_STAGE" else 422
+    return JSONResponse(status_code=status, content={"detail": error.as_dict()})
+
+
+@app.exception_handler(SwitchOrderError)
+async def switch_order_error(request, error):
+    status = SWITCH_ERROR_STATUS.get(error.code, 409)
     return JSONResponse(status_code=status, content={"detail": error.as_dict()})
 
 
@@ -52,6 +61,49 @@ def check_receipt(document: dict[str, dict[str, JsonValue]]):
         return verify(document.get("receipt", {}), document.get("source"))
     except (KeyError, ValueError, TypeError, AttributeError) as error:
         raise HTTPException(422, "决策单格式错误") from error
+
+
+def switchboard():
+    board = getattr(app.state, "switchboard", None)
+    if board is None:
+        board = app.state.switchboard = create_board()
+    return board
+
+
+@app.get("/api/switchboard", tags=["在线执行"])
+def switchboard_state():
+    return switchboard().describe()
+
+
+@app.post("/api/switchboard/reset", tags=["在线执行"])
+def switchboard_reset():
+    app.state.switchboard = create_board()
+    return app.state.switchboard.describe()
+
+
+@app.post("/api/switchboard/execute", tags=["在线执行"])
+def switchboard_execute(receipt: dict[str, JsonValue]):
+    return switchboard().execute(receipt)
+
+
+@app.post("/api/switchboard/withdraw", tags=["在线执行"])
+def switchboard_withdraw(event: dict[str, JsonValue]):
+    return switchboard().apply_withdrawal(event.get("lot"))
+
+
+@app.post("/api/switchboard/correct", tags=["在线执行"])
+def switchboard_correct(bulletin: dict[str, JsonValue]):
+    return switchboard().correct_announcement(bulletin)
+
+
+@app.post("/api/switchboard/rollback", tags=["在线执行"])
+def switchboard_rollback():
+    return switchboard().rollback()
+
+
+@app.get("/api/switchboard/lookup", tags=["在线执行"])
+def switchboard_lookup(term: str):
+    return switchboard().lookup(term)
 
 
 def register_stage(name, module):

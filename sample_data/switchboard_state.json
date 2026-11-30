@@ -1,0 +1,27 @@
+{
+  "alias": "auction-catalog",
+  "live": "lots-g94",
+  "generations": {
+    "lots-g94": {
+      "茶壶": ["B-17"],
+      "银器": ["B-17"],
+      "青瓷": ["B-20"],
+      "细瓶": ["B-20"],
+      "长颈瓶": ["B-20"]
+    }
+  },
+  "disclosure": [
+    "public"
+  ],
+  "synonyms": {
+    "细瓶": [
+      "长颈瓶"
+    ],
+    "立像": [
+      "造像"
+    ]
+  },
+  "protected_lots": [
+    "B-20"
+  ]
+}

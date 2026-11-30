@@ -19,6 +19,17 @@ docker compose exec -T app pytest -q
 
 调用 `/api/scenarios/regular` 或 `/api/scenarios/exception` 取业务单据，将其中的 `values` 原样 POST 到 `/api/run`。单独执行阶段时，可在接口文档里查看阶段契约。
 
+## 在线执行与回退
+
+签发后的切换单交给在线别名执行（状态存于服务进程，演示可用 `reset` 还原）：
+
+- `POST /api/switchboard/execute`：执行切换单，候选代际上线并保留撤拍标记
+- `POST /api/switchboard/withdraw`：晚到的撤拍事件生效，该拍品立即查不到
+- `POST /api/switchboard/correct`：受保护拍品公告更正复核，候选漏检仍可售拍品则原切换单失效并回退
+- `POST /api/switchboard/rollback`：手动回退到旧代际，已撤拍品不会重新出现
+- `GET /api/switchboard/lookup?term=…`：在线检索当前生效代际
+- `GET /api/switchboard`、`POST /api/switchboard/reset`：查看或重置在线状态
+
 CLI 的 `--input` 支持 JSON 文件与标准输入 `-`。`--stop-at` 可以在任一阶段停算。可将完整输出保存到文件，再执行 `verify <决策单路径> --input <原单据路径>` 核对。
 
 [业务规格](docs/SPEC.md)
